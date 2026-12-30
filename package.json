@@ -1,0 +1,13 @@
+{
+  "name": "whatsapp-flow-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Conversation flow engine for WhatsApp and Chatwoot, with optional Claude blocks",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/grafo.test.js test/ia.test.js",
+    "simular": "node test/simular.js"
+  },
+  "engines": { "node": ">=20.6" }
+}

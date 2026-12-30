@@ -1,0 +1,27 @@
+{
+  "flow": { "id": 1, "name": "Atendimento de exemplo" },
+  "nodes": [
+    { "id": 0, "node_type": "start", "name": "Início", "actions": [] },
+    { "id": 1, "node_type": "wait_response", "name": "Nome", "actions": [
+      { "order": 0, "action_type": "send_message", "config": { "message": "Olá! Como você se chama?" } },
+      { "order": 1, "action_type": "wait_for_response", "config": { "timeout_value": 30, "timeout_unit": "minutes" } },
+      { "order": 2, "action_type": "save_user_data", "config": { "field_name": "first_name" } }
+    ] },
+    { "id": 2, "node_type": "interactive_menu", "name": "Menu", "actions": [
+      { "order": 0, "action_type": "send_interactive_menu", "config": { "menuType": "button", "message": "Prazer, {first_name}! Como posso ajudar?",
+        "options": [ { "id": 1, "title": "Horários" }, { "id": 2, "title": "Falar com a equipe" } ] } }
+    ] },
+    { "id": 3, "node_type": "message", "name": "Horários", "actions": [
+      { "order": 0, "action_type": "send_message", "config": { "message_text": "Atendemos de segunda a sexta, das 9h às 18h." } }
+    ] },
+    { "id": 4, "node_type": "message", "name": "Equipe", "actions": [
+      { "order": 0, "action_type": "send_message", "config": { "message_text": "Certo! Vou chamar alguém da equipe." } }
+    ] }
+  ],
+  "connections": [
+    { "id": 1, "from_node_id": 0, "to_node_id": 1, "condition_type": "always", "condition_config": {} },
+    { "id": 2, "from_node_id": 1, "to_node_id": 2, "condition_type": "always", "condition_config": { "response_type": "client-response", "source_handle": "client-response" } },
+    { "id": 3, "from_node_id": 2, "to_node_id": 3, "condition_type": "menu_option", "condition_config": { "option_id": 1 } },
+    { "id": 4, "from_node_id": 2, "to_node_id": 4, "condition_type": "menu_option", "condition_config": { "option_id": 2 } }
+  ]
+}
